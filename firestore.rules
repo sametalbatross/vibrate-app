@@ -1,0 +1,132 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable zero-trust primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Standalone validation blueprint for VibrationPattern
+    function isValidPattern(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.name is string &&
+             data.name.size() >= 1 &&
+             data.name.size() <= 60 &&
+             data.category is string &&
+             data.category in ['RELAX', 'MASSAGE', 'RHYTHM', 'ALERT', 'CUSTOM'] &&
+             data.speedMultiplier is number &&
+             data.speedMultiplier >= 0.25 &&
+             data.speedMultiplier <= 4.0 &&
+             data.repeatLoop is bool &&
+             data.favorite is bool &&
+             data.durationsMs is list &&
+             data.durationsMs.size() >= 1 &&
+             data.durationsMs.size() <= 64 &&
+             data.durationsMs[0] is int &&
+             data.durationsMs[0] >= 10 &&
+             data.durationsMs[0] <= 10000 &&
+             data.amplitudes is list &&
+             data.amplitudes.size() >= 1 &&
+             data.amplitudes.size() <= 64 &&
+             data.amplitudes.size() == data.durationsMs.size() &&
+             data.amplitudes[0] is int &&
+             data.amplitudes[0] >= 0 &&
+             data.amplitudes[0] <= 255 &&
+             data.totalDurationMs is int &&
+             data.totalDurationMs >= 10 &&
+             data.totalDurationMs <= 600000 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/patterns/{patternId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(patternId);
+      allow list: if isOwner(userId) && isValidId(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidId(patternId) &&
+                       incoming().keys().hasAll([
+                         'userId',
+                         'name',
+                         'category',
+                         'speedMultiplier',
+                         'repeatLoop',
+                         'favorite',
+                         'durationsMs',
+                         'amplitudes',
+                         'totalDurationMs',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId',
+                         'name',
+                         'category',
+                         'speedMultiplier',
+                         'repeatLoop',
+                         'favorite',
+                         'durationsMs',
+                         'amplitudes',
+                         'totalDurationMs',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       isValidPattern(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidPattern(incoming()) &&
+                       isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidId(patternId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action 1: Toggle favorite status
+                         incoming().diff(existing()).affectedKeys().hasOnly(['favorite', 'updatedAt']) ||
+                         // Action 2: Edit pattern properties
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name',
+                           'category',
+                           'speedMultiplier',
+                           'repeatLoop',
+                           'favorite',
+                           'durationsMs',
+                           'amplitudes',
+                           'totalDurationMs',
+                           'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(userId) && isValidId(patternId);
+    }
+  }
+}

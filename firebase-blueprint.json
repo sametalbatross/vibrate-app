@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "VibrationPattern": {
+      "title": "VibrationPattern",
+      "description": "A user-authored custom vibration pattern with timing segments, amplitude intensities, speed multiplier, and loop configuration.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the pattern owner."
+        },
+        "name": {
+          "type": "string",
+          "description": "User-defined display name for the vibration pattern (1-60 chars)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Pattern category tag.",
+          "enum": ["RELAX", "MASSAGE", "RHYTHM", "ALERT", "CUSTOM"]
+        },
+        "speedMultiplier": {
+          "type": "number",
+          "description": "Playback speed multiplier between 0.25 and 4.0."
+        },
+        "repeatLoop": {
+          "type": "boolean",
+          "description": "Whether the pattern loops continuously when played."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the pattern is pinned as a favorite."
+        },
+        "durationsMs": {
+          "type": "array",
+          "description": "Ordered list of segment durations in milliseconds (1-64 entries, each 10-10000 ms)."
+        },
+        "amplitudes": {
+          "type": "array",
+          "description": "Ordered list of motor amplitudes (0 for pause, 1-255 for active vibration) matching durationsMs length."
+        },
+        "totalDurationMs": {
+          "type": "integer",
+          "description": "Total cycle duration of all segments in milliseconds (10-600000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the pattern was created (written via FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the pattern was last updated (written via FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "category",
+        "speedMultiplier",
+        "repeatLoop",
+        "favorite",
+        "durationsMs",
+        "amplitudes",
+        "totalDurationMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/patterns/{patternId}": {
+      "schema": {
+        "$ref": "#/entities/VibrationPattern"
+      },
+      "description": "Private collection of custom vibration patterns owned by a specific authenticated user."
+    }
+  }
+}

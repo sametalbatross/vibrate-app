@@ -1,0 +1,6 @@
+{
+  "name": "Titreşim Stüdyo",
+  "description": "Telefonun titreşim motorunu kullanarak farklı hız ve şiddetlerde titreşimler üreten, özel titreşim desenleri oluşturup kaydetmeye olanak tanıyan stüdyo uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

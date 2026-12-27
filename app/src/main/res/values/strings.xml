@@ -1,0 +1,120 @@
+<resources>
+    <string name="app_name">Titreşim Stüdyo</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_eyebrow">HAPTİK MOTOR STÜDYOSU</string>
+    <string name="auth_title">Ritmini Hisset, Desenini Tasarla</string>
+    <string name="auth_subtitle">Telefonunun titreşim motorunu hassas hızlarla kontrol et, kendi titreşim desenlerini oluştur ve bulutta güvenle sakla.</string>
+    <string name="auth_sign_in_google">Google ile Giriş Yap</string>
+    <string name="auth_signing_in">Giriş yapılıyor…</string>
+    <string name="auth_feature_speed">Farklı Hız Modları</string>
+    <string name="auth_feature_creator">Dokunmatik Desen Stüdyosu</string>
+    <string name="auth_feature_cloud">Bulut Senkronizasyonu</string>
+    <string name="auth_hero_desc">Titreşim dalga görseli</string>
+    <string name="auth_error_no_activity">Google ile giriş başlatılamadı.</string>
+    <string name="auth_error_missing_config">Google giriş yapılandırması eksik.</string>
+    <string name="auth_error_unexpected">Beklenmeyen kimlik bilgisi alındı.</string>
+    <string name="auth_error_failed">Giriş yapılamadı. Lütfen tekrar deneyin.</string>
+
+    <!-- Navigation -->
+    <string name="nav_motor">Motor</string>
+    <string name="nav_studio">Oluştur</string>
+    <string name="nav_saved">Kayıtlı</string>
+    <string name="action_sign_out">Çıkış Yap</string>
+    <string name="action_stop_all">Durdur</string>
+
+    <!-- Motor / Speed Control Screen -->
+    <string name="motor_title">Canlı Motor</string>
+    <string name="motor_status_active">TİTREŞİM AKTİF</string>
+    <string name="motor_status_idle">HAZIR</string>
+    <string name="motor_tap_start">BAŞLAT</string>
+    <string name="motor_tap_stop">DURDUR</string>
+    <string name="motor_speed_label">Titreşim Hızı</string>
+    <string name="motor_intensity_label">Motor Şiddeti</string>
+    <string name="motor_continuous_mode">Kesintisiz Mod</string>
+    <string name="motor_pulse_mode">Darbeli Mod</string>
+    <string name="motor_speed_very_slow">Çok Yavaş</string>
+    <string name="motor_speed_slow">Yavaş</string>
+    <string name="motor_speed_medium">Orta</string>
+    <string name="motor_speed_fast">Hızlı</string>
+    <string name="motor_speed_turbo">Turbo</string>
+    <string name="motor_presets_title">Hazır Ritimler</string>
+    <string name="motor_hardware_supported">Motor hazır • Hassas şiddet kontrolü aktif</string>
+    <string name="motor_hardware_basic">Motor hazır • Standart titreşim modu</string>
+    <string name="motor_hardware_missing">Bu cihazda fiziksel titreşim motoru algılanmadı (görsel simülasyon aktif)</string>
+
+    <!-- Studio / Pattern Creator Screen -->
+    <string name="studio_title">Desen Stüdyosu</string>
+    <string name="studio_editing_badge">Düzenleniyor</string>
+    <string name="studio_mode_tap">Dokun &amp; Kaydet</string>
+    <string name="studio_mode_steps">Adım Editörü</string>
+    <string name="studio_tap_pad_idle">Basılı Tutarak Titreşim Kaydet</string>
+    <string name="studio_tap_pad_active">TİTRİYOR… Bırakınca duraklama kaydedilir</string>
+    <string name="studio_tap_hint">Ritim oluşturmak için ped üzerine dokunup bırakın. Her basış ve boşluk milisaniye olarak kaydedilir.</string>
+    <string name="studio_record_start">Kayda Başla</string>
+    <string name="studio_record_stop">Kaydı Bitir</string>
+    <string name="studio_clear">Temizle</string>
+    <string name="studio_preview_play">Önizle</string>
+    <string name="studio_preview_stop">Durdur</string>
+    <string name="studio_save_button">Deseni Kaydet</string>
+    <string name="studio_update_button">Değişiklikleri Güncelle</string>
+    <string name="studio_add_pulse">+ Titreşim Ekle</string>
+    <string name="studio_add_pause">+ Duraklama Ekle</string>
+    <string name="studio_loop_label">Sürekli Döngü</string>
+    <string name="studio_playback_speed">Oynatma Hızı</string>
+    <string name="studio_timeline_title">Desen Zaman Çizelgesi</string>
+    <string name="studio_timeline_empty">Henüz adım eklenmedi. Ped ile kaydedin veya adım ekleyin.</string>
+    <string name="studio_step_vibrate">Titreşim</string>
+    <string name="studio_step_pause">Duraklama</string>
+    <string name="studio_delete_step">Adımı sil</string>
+    <string name="studio_new_pattern">Yeni Desen</string>
+    <string name="studio_max_steps_reached">En fazla 64 adım eklenebilir.</string>
+    <string name="studio_empty_error">Kaydetmeden önce en az bir titreşim adımı ekleyin.</string>
+
+    <!-- Save Dialog -->
+    <string name="dialog_save_title">Deseni Kaydet</string>
+    <string name="dialog_edit_title">Deseni Güncelle</string>
+    <string name="dialog_name_label">Desen Adı</string>
+    <string name="dialog_name_placeholder">Örn: Akşam Rahatlama</string>
+    <string name="dialog_name_error">Desen adı 1 ile 60 karakter arasında olmalıdır.</string>
+    <string name="dialog_category_label">Kategori</string>
+    <string name="dialog_cancel">Vazgeç</string>
+    <string name="dialog_save_confirm">Kaydet</string>
+
+    <!-- Categories -->
+    <string name="category_all">Tümü</string>
+    <string name="category_favorites">Favoriler</string>
+    <string name="category_relax">Rahatlama</string>
+    <string name="category_massage">Masaj</string>
+    <string name="category_rhythm">Ritim</string>
+    <string name="category_alert">Uyarı</string>
+    <string name="category_custom">Özel</string>
+
+    <!-- Saved Patterns Screen -->
+    <string name="saved_title">Kayıtlı Desenlerim</string>
+    <string name="saved_search_hint">Desen ara…</string>
+    <string name="saved_empty_title">Henüz kayıtlı desen yok</string>
+    <string name="saved_empty_subtitle">Desen Stüdyosu sekmesinden kendi titreşim ritmini tasarla ve buraya kaydet.</string>
+    <string name="saved_create_first">İlk Desenini Oluştur</string>
+    <string name="saved_play">Oynat</string>
+    <string name="saved_stop">Durdur</string>
+    <string name="saved_edit">Düzenle</string>
+    <string name="saved_delete">Sil</string>
+    <string name="saved_favorite">Favori</string>
+    <string name="saved_delete_confirm_title">Deseni Sil</string>
+    <string name="saved_delete_confirm_body">Bu titreşim desenini kalıcı olarak silmek istiyor musun?</string>
+    <string name="saved_loading">Desenlerin yükleniyor…</string>
+    <string name="saved_retry">Tekrar Dene</string>
+    <string name="snackbar_saved">Desen buluta kaydedildi</string>
+    <string name="snackbar_updated">Desen güncellendi</string>
+    <string name="snackbar_deleted">Desen silindi</string>
+    <string name="snackbar_error_generic">İşlem tamamlanamadı. Lütfen tekrar deneyin.</string>
+
+    <!-- Built-in Preset Names -->
+    <string name="preset_heartbeat">Kalp Atışı</string>
+    <string name="preset_wave">Okyanus Dalgası</string>
+    <string name="preset_pulse">Sabit Nabız</string>
+    <string name="preset_sos">S.O.S Sinyali</string>
+    <string name="preset_rain">Yağmur Damlaları</string>
+    <string name="preset_cascade">Artan Tempo</string>
+</resources>
